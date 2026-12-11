@@ -222,7 +222,7 @@
       return ok;
     }
 
-    function copy(text, btn) {
+    function copy(text, btn, msg) {
       const done = (ok) => {
         if (btn) {
           const old = btn.textContent;
@@ -233,7 +233,9 @@
             btn.classList.remove('is-done');
           }, 1600);
         }
-        showToast(ok ? '提取密码 Obsid 已复制，去下载页粘贴即可。' : '复制失败，请手动选中密码复制：Obsid');
+        showToast(ok
+          ? (msg || '已复制：' + text)
+          : '复制失败，请手动选中复制：' + text);
       };
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -247,12 +249,12 @@
     if (pwdBtn) {
       pwdBtn.addEventListener('click', () => {
         const code = $('#pwdCode');
-        copy(code ? code.textContent.trim() : 'Obsid', $('#pwdCopy'));
+        copy(code ? code.textContent.trim() : 'Obsid', $('#pwdCopy'), '提取密码 Obsid 已复制，去下载页粘贴即可。');
       });
     }
 
     $$('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', () => copy(btn.dataset.copy, btn));
+      btn.addEventListener('click', () => copy(btn.dataset.copy, btn, btn.dataset.msg));
     });
   }
 
