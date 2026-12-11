@@ -233,7 +233,7 @@
             btn.classList.remove('is-done');
           }, 1600);
         }
-        showToast(ok ? '提取密码 obsi 已复制，去下载页粘贴即可。' : '复制失败，请手动选中密码复制：obsi');
+        showToast(ok ? '提取密码 Obsid 已复制，去下载页粘贴即可。' : '复制失败，请手动选中密码复制：Obsid');
       };
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -247,7 +247,7 @@
     if (pwdBtn) {
       pwdBtn.addEventListener('click', () => {
         const code = $('#pwdCode');
-        copy(code ? code.textContent.trim() : 'obsi', $('#pwdCopy'));
+        copy(code ? code.textContent.trim() : 'Obsid', $('#pwdCopy'));
       });
     }
 
